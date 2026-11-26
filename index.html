@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vietnam & Ostblock lernen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=IBM+Plex+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ruhig, sachlich, ein Lernheft zum Kalten Krieg – klar, nicht reißerisch
+   IDEA: eine Archivakte mit zwei Spuren – Vietnam links, Ostblock rechts
+   PICTURE: der doppelte Zeitstrahl 1945–1991 als erstes Bild, antippbar
+   COLOUR and TYPE: Weiß, Tinte, Dschungelgrün (Vietnam), Signalrot (Ostblock), Sternengelb; Saira Stencil + IBM Plex Sans
+   LAYOUT: olivgrünes Kopfband, Tabs, eine Spalte bis 900px, darüber Zeitstrahl breit */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#111311);--ink:light-dark(#17191a,#ecebe6);--mute:light-dark(#5b605c,#a3a8a2);
+--line:light-dark(#dcdcd6,#2d322d);--soft:light-dark(#f3f3ef,#1b1e1b);
+--v:light-dark(#2d6a39,#73b67f);--vs:light-dark(#e6f0e7,#18291b);
+--o:light-dark(#c3261d,#f06a5f);--os:light-dark(#fbe9e7,#2e1715);
+--star:#f2c230;--head:#26301f;--ok:light-dark(#2d6a39,#73b67f);--bad:light-dark(#c3261d,#f06a5f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Saira Stencil One",Impact,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--star);outline-offset:2px}
+header{background:var(--head);color:#f4f2ea;padding:clamp(22px,4vw,44px) max(5vw,16px) 0}
+header h1{font-size:clamp(32px,6vw,52px)}
+header p{margin:8px 0 18px;color:#cfd3c4;max-width:62ch}
+.star{color:var(--star)}
+nav{display:flex;gap:4px;overflow-x:auto;margin:0 -4px}
+nav button{flex:none;background:none;border:0;border-bottom:4px solid transparent;color:#cfd3c4;padding:12px 14px;min-height:48px;font-weight:500}
+nav button[aria-selected=true]{color:#fff;border-color:var(--star)}
+main{max-width:1000px;margin:0 auto;padding:22px max(4vw,16px) 60px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:20px}
+.chip{border:2px solid var(--line);background:var(--bg);border-radius:99px;padding:8px 16px;min-height:44px;font-weight:500}
+.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.chip.v[aria-pressed=true]{background:var(--v);border-color:var(--v);color:#fff}
+.chip.o[aria-pressed=true]{background:var(--o);border-color:var(--o);color:#fff}
+.legend{margin-left:auto;color:var(--mute);font-size:14px}
+section[hidden]{display:none}
+.lanes{display:grid;grid-template-columns:minmax(0,1fr) 68px minmax(0,1fr);font-size:14px;color:var(--mute);margin-bottom:6px}
+.lanes b:first-child{text-align:right;color:var(--v)}.lanes b:last-child{color:var(--o)}
+.tl{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 68px minmax(0,1fr)}
+.tl::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:var(--line)}
+.ev{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:start;margin:4px 0}
+.yr{grid-column:2;justify-self:center;position:relative;z-index:1;background:var(--bg);font-weight:700;font-size:14px;padding:10px 0;font-variant-numeric:tabular-nums}
+.ev button{text-align:left;border:0;border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+.ev.v button{grid-column:1;grid-row:1;text-align:right;background:var(--vs);border-right:4px solid var(--v)}
+.ev.o button{grid-column:3;grid-row:1;background:var(--os);border-left:4px solid var(--o)}
+.ev small{display:block;color:var(--mute);font-size:13px}
+.ev strong{display:block;line-height:1.3}
+.ev .x{display:none;margin-top:6px;font-size:15px;line-height:1.45;text-align:left}
+.ev.open .x{display:block}
+.ev.v .yr{color:var(--v)}.ev.o .yr{color:var(--o)}
+details.ch{border-top:2px solid var(--line);padding:4px 0}
+details.ch summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:center;padding:14px 0;min-height:44px}
+details.ch summary::-webkit-details-marker{display:none}
+details.ch summary h3{font-size:clamp(22px,3.4vw,28px);flex:1}
+details.ch summary::after{content:"+";font-size:28px;color:var(--mute)}
+details.ch[open] summary::after{content:"–"}
+.tag{flex:none;font-size:13px;font-weight:700;border-radius:6px;padding:2px 8px;color:#fff}
+.tag.v{background:var(--v)}.tag.o{background:var(--o)}.tag.b{background:var(--ink);color:var(--bg)}
+.ch .body{max-width:68ch;padding-bottom:18px}
+.ch h4{margin:18px 0 4px;font-size:17px}
+.ch p,.ch ul{margin:4px 0 10px}
+.merke{background:var(--soft);border-left:4px solid var(--star);padding:12px 16px;border-radius:0 10px 10px 0;margin-top:14px}
+.merke b{display:block;margin-bottom:4px}
+.card{perspective:1200px;max-width:560px;margin:0 auto}
+.inner{position:relative;min-height:260px;transition:transform .5s;transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:26px;display:flex;flex-direction:column;justify-content:center;border:2px solid var(--line);background:var(--bg)}
+.face.back{transform:rotateY(180deg);background:var(--soft)}
+.face .q{font-size:clamp(20px,3vw,24px);font-weight:700;line-height:1.3}
+.face .a{font-size:17px}
+.face .hint{position:absolute;bottom:14px;left:26px;color:var(--mute);font-size:13px}
+.face .k{position:absolute;top:14px;left:26px}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.btn{border:2px solid var(--ink);background:var(--bg);border-radius:10px;padding:10px 18px;min-height:46px;font-weight:700}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn.good{border-color:var(--ok);color:var(--ok)}
+.btn:disabled{opacity:.4;cursor:default}
+.meta{text-align:center;color:var(--mute);font-size:14px;margin-top:10px}
+.meter{height:10px;background:var(--soft);border-radius:99px;overflow:hidden;max-width:560px;margin:8px auto 0}
+.meter i{display:block;height:100%;background:var(--star);transition:width .3s}
+.quiz{max-width:640px;margin:0 auto}
+.quiz .q{font-size:clamp(20px,3vw,24px);font-weight:700;line-height:1.3;margin:10px 0 16px}
+.opt{display:block;width:100%;text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 16px;margin:8px 0;min-height:50px}
+.opt.right{border-color:var(--ok);background:var(--vs)}
+.opt.wrong{border-color:var(--bad);background:var(--os)}
+.expl{background:var(--soft);border-radius:12px;padding:14px 16px;margin-top:12px}
+.big{font-family:"Saira Stencil One",Impact,sans-serif;font-size:clamp(48px,10vw,80px);line-height:1;text-align:center}
+.ord{max-width:640px;margin:0 auto;list-style:none;padding:0}
+.ord li{display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:8px 8px 8px 14px;margin:8px 0;background:var(--bg)}
+.ord li span{flex:1}
+.ord li.v{border-left:6px solid var(--v)}.ord li.o{border-left:6px solid var(--o)}
+.ord li.right{background:var(--vs)}.ord li.wrong{background:var(--os)}
+.ord .mv{width:44px;height:44px;border:2px solid var(--line);border-radius:10px;background:var(--bg);font-size:18px}
+.ord em{font-style:normal;font-weight:700;white-space:nowrap}
+.intro{color:var(--mute);max-width:62ch;margin:0 0 16px}
+footer{color:var(--mute);font-size:13px;text-align:center;padding:0 16px 30px}
+@media(max-width:600px){.lanes,.tl{grid-template-columns:minmax(0,1fr) 52px minmax(0,1fr)}.ev button{padding:8px 9px}.ev strong{font-size:14px}.legend{display:none}.face{padding:22px}}
+@media(prefers-reduced-motion:reduce){.inner{transition:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>Kalter Krieg <span class="star">★</span> Vietnam &amp; Ostblock</h1>
+<p>Vom Indochinakrieg bis zum Fall Saigons, vom 17. Juni 1953 bis zum Mauerfall: lernen, wiederholen, abfragen.</p>
+<nav role="tablist">
+<button role="tab" data-t="zeit" aria-selected="true">Zeitstrahl</button>
+<button role="tab" data-t="kap" aria-selected="false">Kapitel</button>
+<button role="tab" data-t="karten" aria-selected="false">Karteikarten</button>
+<button role="tab" data-t="quiz" aria-selected="false">Quiz</button>
+<button role="tab" data-t="ordnen" aria-selected="false">Ordnen</button>
+</nav>
+</header>
+<main>
+<div class="bar" id="filter">
+<button class="chip" data-f="a" aria-pressed="true">Alle Themen</button>
+<button class="chip v" data-f="v" aria-pressed="false">Vietnamkrieg</button>
+<button class="chip o" data-f="o" aria-pressed="false">Ostblock</button>
+<span class="legend" id="stat"></span>
+</div>
+<section id="zeit">
+<p class="intro">Tippe auf ein Ereignis, um die Erklärung zu sehen.</p>
+<div class="lanes"><b>Vietnam</b><span></span><b>Ostblock</b></div>
+<div class="tl" id="tl"></div>
+</section>
+<section id="kap" hidden><div id="chs"></div></section>
+<section id="karten" hidden>
+<div class="card" id="card"><div class="inner"><div class="face front"></div><div class="face back"></div></div></div>
+<div class="row">
+<button class="btn" id="cAgain">Nochmal</button>
+<button class="btn main" id="cFlip">Umdrehen</button>
+<button class="btn good" id="cKnow">Weiß ich ✓</button>
+</div>
+<div class="meter"><i id="cMeter"></i></div>
+<p class="meta" id="cMeta"></p>
+<div class="row"><button class="btn" id="cReset">Fortschritt zurücksetzen</button></div>
+</section>
+<section id="quiz" hidden><div class="quiz" id="qz"></div></section>
+<section id="ordnen" hidden>
+<p class="intro">Bringe die fünf Ereignisse in die richtige zeitliche Reihenfolge – das früheste nach oben.</p>
+<ul class="ord" id="ord"></ul>
+<div class="row"><button class="btn main" id="oCheck">Prüfen</button><button class="btn" id="oNew">Neue Runde</button></div>
+<p class="meta" id="oMeta"></p>
+</section>
+</main>
+<footer>Opferzahlen sind historische Schätzungen und schwanken je nach Quelle.</footer>
+<script>
+{
+const EV=[
+["v",1945,"2. Sep. 1945","Ho Chi Minh ruft die Demokratische Republik Vietnam aus","Nach der japanischen Kapitulation erklärt die kommunistisch geführte Viet Minh die Unabhängigkeit. Frankreich will seine Kolonie Indochina zurück."],
+["v",1946,"Dez. 1946","Beginn des Indochinakriegs","Krieg zwischen Frankreich und der Viet Minh. Ab 1950 unterstützen die USA Frankreich finanziell, China die Viet Minh."],
+["o",1948,"1948/49","Berlin-Blockade","Die Sowjetunion sperrt die Zugänge nach West-Berlin. Die Westmächte versorgen die Stadt über die Luftbrücke, bis die Blockade im Mai 1949 endet."],
+["o",1949,"Okt. 1949","Gründung der DDR","Nach der Bundesrepublik (Mai 1949) entsteht in der sowjetischen Besatzungszone die DDR. Schon im Januar war der RGW gegründet worden, der Wirtschaftsverbund des Ostblocks."],
+["o",1953,"17. Juni 1953","Volksaufstand in der DDR","Aus Protest gegen erhöhte Arbeitsnormen streiken Bauarbeiter in der Ost-Berliner Stalinallee. Der Protest wächst zum landesweiten Aufstand und wird von sowjetischen Panzern niedergeschlagen – mindestens 55 Tote."],
+["v",1954,"Mai 1954","Niederlage Frankreichs bei Dien Bien Phu","Die eingeschlossene französische Festung fällt am 7. Mai. Frankreich zieht sich aus Indochina zurück."],
+["v",1954,"Juli 1954","Genfer Indochinakonferenz","Vietnam wird vorläufig am 17. Breitengrad geteilt: kommunistischer Norden (Ho Chi Minh), westlich orientierter Süden. Gesamtvietnamesische Wahlen für 1956 werden vereinbart – sie finden nie statt."],
+["o",1955,"Mai 1955","Gründung des Warschauer Pakts","Militärbündnis der Ostblockstaaten unter sowjetischer Führung, als Antwort auf den NATO-Beitritt der Bundesrepublik."],
+["o",1956,"Juni/Okt. 1956","Posener Aufstand und Polnischer Oktober","Nach Chruschtschows Geheimrede gegen Stalin (Februar) protestieren Arbeiter in Posen. Im Oktober wird der Reformer Gomułka Parteichef – ein sowjetischer Einmarsch bleibt aus."],
+["o",1956,"Okt./Nov. 1956","Ungarischer Volksaufstand","Am 23. Oktober beginnen Proteste in Budapest. Ministerpräsident Imre Nagy kündigt den Austritt aus dem Warschauer Pakt an. Am 4. November schlägt die Rote Armee den Aufstand nieder; etwa 200.000 Menschen fliehen, Nagy wird 1958 hingerichtet."],
+["v",1960,"Dez. 1960","Gründung der Nationalen Befreiungsfront (Vietcong)","Kommunistische Guerilla in Südvietnam, unterstützt vom Norden über den Ho-Chi-Minh-Pfad. Sie kämpft gegen das autoritäre Diem-Regime."],
+["o",1961,"13. Aug. 1961","Bau der Berliner Mauer","Die DDR riegelt West-Berlin ab, um die Massenflucht in den Westen zu stoppen. Die Mauer wird zum Symbol der Teilung Europas."],
+["v",1963,"Nov. 1963","Sturz Diems","Südvietnams Präsident Ngo Dinh Diem wird bei einem Militärputsch getötet – mit Duldung der USA. Südvietnam bleibt politisch instabil."],
+["v",1964,"Aug. 1964","Tonkin-Zwischenfall und Tonkin-Resolution","Nach angeblichen Angriffen auf US-Zerstörer ermächtigt der Kongress Präsident Johnson zu militärischen Maßnahmen – ohne formelle Kriegserklärung. Der zweite Angriff hat nachweislich nie stattgefunden."],
+["v",1965,"März 1965","Rolling Thunder und erste US-Bodentruppen","Die USA beginnen eine Bombenkampagne gegen Nordvietnam; Marines landen in Da Nang. Der Krieg wird „amerikanisiert“."],
+["v",1968,"Jan. 1968","Tet-Offensive","Großangriff von Vietcong und nordvietnamesischer Armee auf über 100 Städte. Militärisch zurückgeschlagen, aber politisch ein Wendepunkt: Die US-Öffentlichkeit glaubt nicht mehr an einen Sieg."],
+["v",1968,"März 1968","Massaker von My Lai","US-Soldaten töten Hunderte unbewaffnete Zivilisten. Das Verbrechen wird 1969 bekannt und verstärkt die Antikriegsbewegung."],
+["o",1968,"Jan.–Aug. 1968","Prager Frühling","Alexander Dubček will einen „Sozialismus mit menschlichem Antlitz“: weniger Zensur, mehr Meinungsfreiheit."],
+["o",1968,"20./21. Aug. 1968","Einmarsch in die ČSSR","Truppen von fünf Warschauer-Pakt-Staaten beenden den Prager Frühling. Danach gilt die Breschnew-Doktrin: Die Souveränität sozialistischer Staaten ist „begrenzt“."],
+["v",1969,"1969","Nixon: Vietnamisierung","Die Kampfführung soll an die südvietnamesische Armee übergehen, US-Truppen werden schrittweise abgezogen. 1969 ist mit gut 540.000 Soldaten der Höchststand erreicht."],
+["v",1970,"Mai 1970","Kambodscha und Kent State","US-Truppen marschieren in Kambodscha ein. Bei Protesten an der Kent State University erschießt die Nationalgarde vier Studierende."],
+["v",1971,"Juni 1971","Pentagon Papers","Geheime Regierungsdokumente zeigen, dass mehrere Regierungen die Öffentlichkeit über den Krieg getäuscht hatten."],
+["v",1973,"Jan. 1973","Pariser Friedensabkommen","Waffenstillstand; bis Ende März ziehen die letzten US-Kampftruppen ab. Der Krieg zwischen Nord und Süd geht weiter."],
+["v",1975,"30. Apr. 1975","Fall Saigons","Nordvietnamesische Truppen erobern Saigon. Südvietnam kapituliert; 1976 wird Vietnam als Sozialistische Republik wiedervereinigt."],
+["o",1980,"Aug. 1980","Streik auf der Danziger Werft – Solidarność","Unter Lech Wałęsa erzwingen Streikende das Recht auf freie Gewerkschaften. Solidarność wird zur Massenbewegung mit fast 10 Millionen Mitgliedern."],
+["o",1981,"13. Dez. 1981","Kriegsrecht in Polen","General Jaruzelski verhängt das Kriegsrecht, Solidarność wird verboten. Eine sowjetische Intervention bleibt so aus."],
+["o",1985,"März 1985","Gorbatschow wird Generalsekretär","Mit Glasnost (Offenheit) und Perestroika (Umbau) will er die Sowjetunion reformieren und verzichtet später auf militärische Eingriffe im Ostblock."],
+["o",1989,"9. Nov. 1989","Fall der Berliner Mauer","Nach Massenflucht und Montagsdemonstrationen öffnet die DDR die Grenze. 1989 stürzen die kommunistischen Regime in ganz Ostmitteleuropa."],
+["o",1991,"1991","Ende von Warschauer Pakt und Sowjetunion","Der Warschauer Pakt löst sich im Juli auf, die Sowjetunion im Dezember 1991. Der Kalte Krieg ist vorbei."]
+];
+const CH=[
+["v","Vom Kolonialkrieg zur Teilung (1945–1960)",[
+["Ausgangslage","Vietnam war Teil der französischen Kolonie Indochina. Nach dem Zweiten Weltkrieg rief Ho Chi Minh, Führer der kommunistischen Viet Minh, 1945 die Unabhängigkeit aus. Frankreich wollte die Kolonie zurück – es kam zum Indochinakrieg (1946–1954)."],
+["Dien Bien Phu und Genf","Mit der Niederlage bei Dien Bien Phu 1954 war Frankreichs Herrschaft beendet. Die Genfer Konferenz teilte Vietnam vorläufig am 17. Breitengrad. Die vereinbarten Wahlen von 1956 fanden nicht statt, weil der Süden unter Ngo Dinh Diem und die USA einen Sieg Ho Chi Minhs fürchteten."],
+["Dominotheorie","US-Präsident Eisenhower warnte 1954: Fällt ein Land an den Kommunismus, fallen die Nachbarländer wie Dominosteine. Deshalb stützten die USA Südvietnam – Teil der Containment-Politik (Eindämmung)."]],
+"Indochinakrieg · Viet Minh · Dien Bien Phu · 17. Breitengrad · Dominotheorie · Containment"],
+["v","Der Krieg wird amerikanisch (1960–1967)",[
+["Guerillakrieg im Süden","Ab 1960 kämpfte die Nationale Befreiungsfront (Vietcong) gegen die Regierung in Saigon. Nachschub kam aus dem Norden über den Ho-Chi-Minh-Pfad durch Laos und Kambodscha."],
+["Tonkin und Eskalation","Nach dem Tonkin-Zwischenfall 1964 bekam Präsident Johnson freie Hand. Ab 1965 bombardierten die USA den Norden (Rolling Thunder) und schickten Bodentruppen."],
+["Kriegsführung","Die USA setzten auf Feuerkraft: Flächenbombardements, Napalm und das Entlaubungsmittel Agent Orange, das bis heute Gesundheitsschäden verursacht. Der Vietcong nutzte Dschungel, Tunnelsysteme und den Rückhalt in der Bevölkerung. Erfolg wurde oft in „Body Count“ gemessen."],
+["Stellvertreterkrieg","Sowjetunion und China lieferten Waffen und Material an Nordvietnam, die USA kämpften für Südvietnam. Die Großmächte trafen nicht direkt aufeinander – ein typischer Stellvertreterkrieg."]],
+"Vietcong · Ho-Chi-Minh-Pfad · Tonkin-Resolution · Rolling Thunder · Agent Orange · Stellvertreterkrieg"],
+["v","Wendepunkt 1968",[
+["Tet-Offensive","Ende Januar 1968 griffen Vietcong und Nordvietnam überraschend über 100 Städte an, sogar die US-Botschaft in Saigon. Militärisch scheiterte die Offensive, doch sie zeigte im Fernsehen: Ein Sieg war nicht in Sicht."],
+["My Lai und Protest","Das Massaker von My Lai, Fernsehbilder und Wehrpflicht ließen die Antikriegsbewegung wachsen – in den USA und weltweit, auch in der westdeutschen Studentenbewegung. Johnson verzichtete im März 1968 auf eine erneute Kandidatur."]],
+"Tet-Offensive · My Lai · Antikriegsbewegung · „Fernsehkrieg“"],
+["v","Rückzug und Ende (1969–1976)",[
+["Vietnamisierung","Präsident Nixon zog Truppen ab und übertrug den Kampf der südvietnamesischen Armee – weitete aber den Krieg nach Kambodscha und Laos aus. 1971 enthüllten die Pentagon Papers jahrelange Täuschung der Öffentlichkeit."],
+["Paris und Saigon","Das Pariser Abkommen 1973 brachte den Abzug der USA. 1975 eroberte der Norden den Süden, am 30. April fiel Saigon (heute Ho-Chi-Minh-Stadt). 1976 wurde Vietnam wiedervereinigt."],
+["Folgen","Über 58.000 US-Soldaten starben, auf vietnamesischer Seite schätzungsweise 2 bis 3 Millionen Menschen, dazu Opfer in Laos und Kambodscha. Hunderttausende flohen als „Boat People“. In den USA beschränkte die War Powers Resolution 1973 die Macht des Präsidenten; das „Vietnam-Syndrom“ prägte die Außenpolitik lange."]],
+"Vietnamisierung · Pentagon Papers · Pariser Abkommen · Fall Saigons · Boat People · Vietnam-Syndrom"],
+["o","Sowjetische Vorherrschaft in Osteuropa",[
+["Satellitenstaaten","Nach 1945 setzte die Sowjetunion in Polen, Ungarn, der Tschechoslowakei, Rumänien, Bulgarien und der DDR kommunistische Regierungen durch. Wirtschaftlich verband sie der RGW (1949), militärisch der Warschauer Pakt (1955)."],
+["Muster der Konflikte","Immer wieder protestierten Menschen gegen Versorgungsmangel, Unfreiheit und Fremdbestimmung. Moskau duldete Reformen nur, solange Einparteienherrschaft und Bündnistreue nicht in Frage standen."]],
+"Satellitenstaaten · RGW · Warschauer Pakt · Einparteienherrschaft"],
+["o","17. Juni 1953 in der DDR",[
+["Ursachen","Die SED erhöhte die Arbeitsnormen um 10 % ohne mehr Lohn; dazu kamen Versorgungsmängel und der forcierte „Aufbau des Sozialismus“."],
+["Verlauf","Am 16. Juni legten Bauarbeiter der Stalinallee die Arbeit nieder. Am 17. Juni streikten und demonstrierten Hunderttausende in über 700 Orten und forderten auch freie Wahlen. Sowjetische Panzer beendeten den Aufstand."],
+["Folgen","Mindestens 55 Tote, tausende Verhaftungen. Die SED baute die Staatssicherheit aus. In der Bundesrepublik war der 17. Juni bis 1990 Feiertag."]],
+"Normerhöhung · Stalinallee · sowjetische Panzer · Tag der deutschen Einheit (BRD bis 1990)"],
+["o","1956: Polen und Ungarn",[
+["Entstalinisierung","Chruschtschows Geheimrede im Februar 1956 kritisierte Stalins Verbrechen und weckte Hoffnungen auf Wandel."],
+["Polen","Nach dem Arbeiteraufstand in Posen (Juni) wurde im Oktober Władysław Gomułka Parteichef. Er versprach Moskau Bündnistreue – und Polen blieb ein Einmarsch erspart."],
+["Ungarn","Am 23. Oktober wurde aus einer Studentendemonstration in Budapest ein Volksaufstand. Imre Nagy kündigte Mehrparteiensystem, Neutralität und den Austritt aus dem Warschauer Pakt an. Das überschritt Moskaus Grenze: Am 4. November schlug die Rote Armee den Aufstand nieder. Rund 2.500 Ungarn starben, etwa 200.000 flohen; Nagy wurde 1958 hingerichtet. Der Westen griff – auch wegen der Suezkrise – nicht ein."]],
+"Geheimrede · Gomułka · Imre Nagy · Austritt aus dem Warschauer Pakt als „rote Linie“"],
+["o","Prager Frühling 1968",[
+["Reformen","Ab Januar 1968 lockerte Parteichef Alexander Dubček Zensur und Kontrolle: „Sozialismus mit menschlichem Antlitz“. Anders als Ungarn wollte die ČSSR im Warschauer Pakt bleiben."],
+["Niederschlagung","In der Nacht zum 21. August marschierten Truppen der Sowjetunion, Polens, Ungarns und Bulgariens ein; die DDR stand bereit, ihre Soldaten überschritten die Grenze aber nicht. Rumänien beteiligte sich nicht. Die Bevölkerung leistete vor allem gewaltlosen Widerstand."],
+["Breschnew-Doktrin","Danach erklärte Moskau: Ist der Sozialismus in einem Land bedroht, dürfen die anderen sozialistischen Staaten eingreifen – die Souveränität ist „begrenzt“. Es folgte die „Normalisierung“."]],
+"Dubček · „Sozialismus mit menschlichem Antlitz“ · 21. August 1968 · Breschnew-Doktrin"],
+["o","Polen 1980/81 und das Ende des Ostblocks",[
+["Solidarność","1980 streikten Arbeiter der Danziger Lenin-Werft unter Lech Wałęsa. Mit dem Danziger Abkommen entstand die erste unabhängige Gewerkschaft im Ostblock, unterstützt von der katholischen Kirche."],
+["Kriegsrecht","Am 13. Dezember 1981 verhängte General Jaruzelski das Kriegsrecht, Solidarność wurde verboten – die Bewegung arbeitete im Untergrund weiter."],
+["Wende 1989–1991","Gorbatschow gab die Breschnew-Doktrin auf („Sinatra-Doktrin“: jedes Land geht seinen eigenen Weg). 1989 folgten halbfreie Wahlen in Polen, Grenzöffnung in Ungarn, der Mauerfall und die Samtene Revolution in der ČSSR. 1991 lösten sich Warschauer Pakt und Sowjetunion auf."]],
+"Lech Wałęsa · Solidarność · Kriegsrecht · Glasnost & Perestroika · Sinatra-Doktrin · 1989"],
+["b","Zusammenhänge: Was beide Themen verbindet",[
+["Logik des Kalten Kriegs","Beide Supermächte wollten ihren Einflussbereich sichern: die USA durch Containment und Dominotheorie, die Sowjetunion durch Kontrolle ihrer Satellitenstaaten und die Breschnew-Doktrin."],
+["Das Jahr 1968","Tet-Offensive und Prager Frühling fallen in dasselbe Jahr. Beide Supermächte verloren an moralischer Glaubwürdigkeit – im Westen durch Vietnam, im Osten durch die Panzer in Prag."],
+["Unterschiede","Vietnam war ein heißer Stellvertreterkrieg außerhalb Europas. Im Ostblock ging es um Aufstände gegen die eigene Führung innerhalb des sowjetischen Machtbereichs – der Westen griff nie militärisch ein, um keinen Atomkrieg zu riskieren."]],
+"Containment vs. Breschnew-Doktrin · Stellvertreterkrieg vs. Interventionen im eigenen Block · 1968"]
+];
+const CARDS=[
+["v","Was beschloss die Genfer Indochinakonferenz 1954?","Vorläufige Teilung Vietnams am 17. Breitengrad und gesamtvietnamesische Wahlen für 1956 (die nie stattfanden)."],
+["v","Was besagt die Dominotheorie?","Fällt ein Land an den Kommunismus, folgen die Nachbarländer wie Dominosteine. Begründung für das US-Engagement in Vietnam."],
+["v","Wer war Ho Chi Minh?","Führer der Viet Minh und Präsident Nordvietnams; rief 1945 die Unabhängigkeit aus, starb 1969."],
+["v","Was war der Vietcong?","Die Nationale Befreiungsfront (ab 1960): kommunistische Guerilla in Südvietnam, unterstützt vom Norden."],
+["v","Was war der Ho-Chi-Minh-Pfad?","Ein Netz von Nachschubwegen von Nord- nach Südvietnam durch Laos und Kambodscha."],
+["v","Was ermöglichte die Tonkin-Resolution 1964?","Sie gab Präsident Johnson freie Hand für militärische Maßnahmen in Vietnam – ohne Kriegserklärung."],
+["v","Warum gilt die Tet-Offensive 1968 als Wendepunkt?","Militärisch scheiterte sie, aber sie zerstörte in den USA den Glauben an einen baldigen Sieg."],
+["v","Was geschah in My Lai?","Im März 1968 töteten US-Soldaten Hunderte unbewaffnete Dorfbewohner – ein Kriegsverbrechen, das die Proteste verstärkte."],
+["v","Was meint „Vietnamisierung“?","Nixons Politik ab 1969: Abzug der US-Truppen, Übergabe des Kampfes an die südvietnamesische Armee."],
+["v","Was enthüllten die Pentagon Papers?","Dass US-Regierungen die Öffentlichkeit jahrelang über Ziele und Lage des Krieges getäuscht hatten."],
+["v","Wann fiel Saigon?","Am 30. April 1975. 1976 wurde Vietnam wiedervereinigt."],
+["v","Warum ist Vietnam ein Stellvertreterkrieg?","Die Supermächte kämpften nicht direkt gegeneinander: USA für den Süden, UdSSR und China unterstützten den Norden."],
+["o","Was löste den Aufstand vom 17. Juni 1953 aus?","Die Erhöhung der Arbeitsnormen um 10 % ohne Lohnausgleich, dazu Versorgungsmängel."],
+["o","Wann und warum wurde der Warschauer Pakt gegründet?","1955, als Militärbündnis des Ostblocks – Reaktion auf den NATO-Beitritt der Bundesrepublik."],
+["o","Wer war Imre Nagy?","Ungarns Ministerpräsident 1956; kündigte den Austritt aus dem Warschauer Pakt an und wurde 1958 hingerichtet."],
+["o","Warum marschierte die Sowjetunion 1956 in Ungarn ein, aber nicht in Polen?","Ungarn wollte den Warschauer Pakt verlassen; Polens Gomułka versprach dagegen Bündnistreue."],
+["o","Was war der Prager Frühling?","Reformversuch 1968 unter Alexander Dubček: „Sozialismus mit menschlichem Antlitz“ mit weniger Zensur."],
+["o","Was besagt die Breschnew-Doktrin?","Die Souveränität sozialistischer Staaten ist begrenzt: Ist der Sozialismus bedroht, dürfen die Bündnispartner eingreifen."],
+["o","Welche Rolle spielte die DDR beim Einmarsch 1968?","Die NVA stand bereit, überschritt die Grenze aber nicht – beteiligt waren UdSSR, Polen, Ungarn und Bulgarien."],
+["o","Was ist Solidarność?","Die 1980 in Danzig entstandene unabhängige Gewerkschaft Polens unter Lech Wałęsa."],
+["o","Was geschah am 13. Dezember 1981 in Polen?","General Jaruzelski verhängte das Kriegsrecht und verbot Solidarność."],
+["o","Was bedeuten Glasnost und Perestroika?","Gorbatschows Reformen: Glasnost = Offenheit/Transparenz, Perestroika = Umbau von Wirtschaft und Staat."],
+["o","Was ist die „Sinatra-Doktrin“?","Gorbatschows Abkehr von der Breschnew-Doktrin (1989): Jedes Ostblockland darf seinen eigenen Weg gehen."],
+["o","Wann wurde die Berliner Mauer gebaut und wann fiel sie?","Gebaut am 13. August 1961, geöffnet am 9. November 1989."]
+];
+const QZ=[
+["v","An welchem Breitengrad wurde Vietnam 1954 geteilt?",["38.","17.","49.","21."],1,"Der 17. Breitengrad trennte Nord- und Südvietnam (der 38. teilt Korea)."],
+["v","Welche Schlacht beendete 1954 die französische Herrschaft in Indochina?",["Dien Bien Phu","Hue","Khe Sanh","Da Nang"],0,"Die französische Festung Dien Bien Phu fiel im Mai 1954."],
+["v","Welcher US-Präsident ließ ab 1965 Bodentruppen nach Vietnam schicken?",["Kennedy","Eisenhower","Johnson","Nixon"],2,"Lyndon B. Johnson eskalierte den Krieg nach der Tonkin-Resolution."],
+["v","Was war „Rolling Thunder“?",["Eine Tet-Angriffswelle","Die Bombenkampagne gegen Nordvietnam ab 1965","Ein Friedensplan","Der Name des Ho-Chi-Minh-Pfads"],1,"Rolling Thunder war die US-Luftkampagne gegen den Norden (1965–1968)."],
+["v","Was zeigte die Tet-Offensive 1968 vor allem?",["Dass der Norden militärisch gesiegt hatte","Dass ein schneller US-Sieg nicht in Sicht war","Dass China direkt eingriff","Dass der Süden kapitulierte"],1,"Militärisch abgewehrt, politisch verheerend für die US-Regierung."],
+["v","Was war das Ziel der Vietnamisierung unter Nixon?",["Mehr US-Truppen","Abzug der USA, Kampf durch Südvietnams Armee","Wiedervereinigung unter dem Süden","Atomwaffeneinsatz"],1,"Die USA wollten sich schrittweise zurückziehen."],
+["v","Welches Abkommen führte 1973 zum Abzug der US-Truppen?",["Genfer Abkommen","Pariser Friedensabkommen","Helsinki-Schlussakte","Jalta-Abkommen"],1,"Im Januar 1973 in Paris unterzeichnet."],
+["v","Welches Mittel setzten die USA ein, um den Dschungel zu entlauben?",["Napalm","Agent Orange","Senfgas","Phosphor"],1,"Das dioxinhaltige Agent Orange schädigt bis heute Menschen und Umwelt."],
+["v","Was enthüllten die Pentagon Papers 1971?",["Pläne für eine Mondlandung","Die Täuschung der Öffentlichkeit über den Krieg","Sowjetische Spionage","Den Plan zur Bombardierung Chinas"],1,"Veröffentlicht u. a. von der New York Times."],
+["v","Welche Staaten unterstützten Nordvietnam?",["Frankreich und Großbritannien","Sowjetunion und China","Japan und Indien","USA und Kanada"],1,"Deshalb gilt Vietnam als Stellvertreterkrieg."],
+["o","Was löste den Aufstand am 17. Juni 1953 aus?",["Der Mauerbau","Erhöhte Arbeitsnormen","Stalins Geheimrede","Eine Währungsreform"],1,"Die SED hatte die Normen um 10 % erhöht."],
+["o","Wer war Ungarns Ministerpräsident während des Aufstands 1956?",["Dubček","Gomułka","Imre Nagy","Wałęsa"],2,"Nagy wurde nach der Niederschlagung 1958 hingerichtet."],
+["o","Welche Forderung überschritt 1956 in Ungarn Moskaus „rote Linie“?",["Mehr Lohn","Austritt aus dem Warschauer Pakt","Pressefreiheit","Religionsfreiheit"],1,"Ein Ausscheren aus dem Bündnis duldete Moskau nicht."],
+["o","Mit welchem Schlagwort wird der Prager Frühling verbunden?",["Sozialismus mit menschlichem Antlitz","Wandel durch Annäherung","Glasnost","Freiheit statt Sozialismus"],0,"Alexander Dubčeks Reformprogramm."],
+["o","Welcher Staat beteiligte sich 1968 NICHT am Einmarsch in die ČSSR?",["Polen","Bulgarien","Rumänien","Ungarn"],2,"Rumänien unter Ceaușescu verweigerte die Teilnahme; die DDR-Truppen blieben an der Grenze."],
+["o","Was besagt die Breschnew-Doktrin?",["Friedliche Koexistenz","Begrenzte Souveränität sozialistischer Staaten","Abrüstung in Europa","Jeder Staat geht seinen Weg"],1,"Sie rechtfertigte nachträglich den Einmarsch in Prag."],
+["o","Wo entstand 1980 die Gewerkschaft Solidarność?",["Warschau","Krakau","Danzig","Posen"],2,"Auf der Danziger Lenin-Werft unter Lech Wałęsa."],
+["o","Wer verhängte 1981 das Kriegsrecht in Polen?",["Gomułka","Jaruzelski","Gierek","Honecker"],1,"General Wojciech Jaruzelski."],
+["o","Wann wurde der Warschauer Pakt gegründet?",["1949","1953","1955","1961"],2,"Im Mai 1955; aufgelöst 1991."],
+["o","Wie nennt man Gorbatschows Abkehr von der Breschnew-Doktrin?",["Truman-Doktrin","Sinatra-Doktrin","Hallstein-Doktrin","Monroe-Doktrin"],1,"Nach Sinatras „My Way“: Jedes Land geht seinen eigenen Weg."],
+["b","Was haben Tet-Offensive und Prager Frühling gemeinsam?",["Beide fanden 1968 statt","Beide endeten mit einem US-Sieg","Beide wurden von China ausgelöst","Beide führten zur Gründung der NATO"],0,"1968 verloren beide Supermächte an Glaubwürdigkeit."],
+["b","Warum griff der Westen in Ungarn 1956 und Prag 1968 nicht militärisch ein?",["Er wusste nichts davon","Aus Angst vor einem Atomkrieg mit der UdSSR","Weil die UNO es verbot","Weil die Aufstände prowestlich waren"],1,"Osteuropa galt als sowjetische Einflusssphäre."]
+];
+const $=s=>document.querySelector(s);
+let F="a";
+const ok=k=>F==="a"||k===F||k==="b";
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+function drawTL(){
+  $("#tl").innerHTML=EV.map((e,i)=>ok(e[0])?`<div class="ev ${e[0]}" data-i="${i}"><span class="yr">${e[1]}</span><button aria-expanded="false"><small>${e[2]}</small><strong>${e[3]}</strong><span class="x">${e[4]}</span></button></div>`:"").join("");
+}
+$("#tl").addEventListener("click",ev=>{const r=ev.target.closest(".ev");if(!r)return;r.classList.toggle("open");r.querySelector("button").setAttribute("aria-expanded",r.classList.contains("open"))});
+
+function drawCH(){
+  const lbl={v:"Vietnam",o:"Ostblock",b:"Vergleich"};
+  $("#chs").innerHTML=CH.map(c=>ok(c[0])?`<details class="ch"><summary><span class="tag ${c[0]}">${lbl[c[0]]}</span><h3>${c[1]}</h3></summary><div class="body">${c[2].map(s=>`<h4>${s[0]}</h4><p>${s[1]}</p>`).join("")}<div class="merke"><b>Merke dir</b>${c[3]}</div></div></details>`:"").join("");
+}
+
+let known=new Set(store.get("vk_known",[])),deck=[],ci=0;
+function buildDeck(){deck=shuf(CARDS.map((c,i)=>i).filter(i=>ok(CARDS[i][0])&&!known.has(i)));ci=0;showCard()}
+function showCard(){
+  const card=$("#card");card.classList.remove("flip");
+  const pool=CARDS.filter(c=>ok(c[0])).length,kn=CARDS.filter((c,i)=>ok(c[0])&&known.has(i)).length;
+  $("#cMeter").style.width=(pool?kn/pool*100:0)+"%";
+  $("#cMeta").textContent=`${kn} von ${pool} Karten gelernt`;
+  const done=!deck.length;
+  ["#cAgain","#cFlip","#cKnow"].forEach(b=>$(b).disabled=done);
+  if(done){card.querySelector(".front").innerHTML=`<div class="q">Alle Karten gelernt! ★</div><span class="hint">Setze den Fortschritt zurück, um neu zu üben.</span>`;card.querySelector(".back").innerHTML="";return}
+  const c=CARDS[deck[ci]];const t={v:"Vietnam",o:"Ostblock"}[c[0]];
+  setTimeout(()=>{card.querySelector(".back").innerHTML=`<span class="k tag ${c[0]}">${t}</span><div class="a">${c[2]}</div>`},card.classList.contains("flip")?250:0);
+  card.querySelector(".front").innerHTML=`<span class="k tag ${c[0]}">${t}</span><div class="q">${c[1]}</div><span class="hint">Tippen zum Umdrehen</span>`;
+}
+$("#card").addEventListener("click",()=>deck.length&&$("#card").classList.toggle("flip"));
+$("#cFlip").addEventListener("click",()=>$("#card").classList.toggle("flip"));
+$("#cAgain").addEventListener("click",()=>{const x=deck.splice(ci,1)[0];deck.push(x);showCard()});
+$("#cKnow").addEventListener("click",()=>{known.add(deck[ci]);store.set("vk_known",[...known]);deck.splice(ci,1);showCard()});
+$("#cReset").addEventListener("click",()=>{known=new Set();store.set("vk_known",[]);buildDeck()});
+
+let qs=[],qi=0,score=0;
+function newQuiz(){qs=shuf(QZ.filter(q=>ok(q[0]))).slice(0,10);qi=0;score=0;showQ()}
+function showQ(){
+  const box=$("#qz");
+  if(qi>=qs.length){
+    const key="vk_best_"+F,best=Math.max(store.get(key,0),score);store.set(key,best);
+    box.innerHTML=`<div class="big">${score}/${qs.length}</div><p class="meta">${score===qs.length?"Perfekt!":score>=qs.length*.7?"Stark – fast alles richtig.":"Schau dir die Kapitel nochmal an und versuch es erneut."} Bestwert: ${best}/${qs.length}</p><div class="row"><button class="btn main" id="qAgain">Neues Quiz</button></div>`;
+    $("#qAgain").onclick=newQuiz;stat();return}
+  const q=qs[qi];
+  box.innerHTML=`<p class="meta" style="text-align:left">Frage ${qi+1} von ${qs.length} · ${score} richtig</p><div class="meter" style="margin:0;max-width:none"><i style="width:${qi/qs.length*100}%"></i></div><div class="q">${q[1]}</div>${q[2].map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join("")}<div id="qx"></div>`;
+  box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i;box.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(+x.dataset.i===q[3])x.classList.add("right")});
+    if(i===q[3])score++;else b.classList.add("wrong");
+    $("#qx").innerHTML=`<div class="expl"><b>${i===q[3]?"Richtig!":"Leider falsch."}</b> ${q[4]}</div><div class="row"><button class="btn main" id="qNext">${qi+1<qs.length?"Weiter":"Ergebnis"}</button></div>`;
+    $("#qNext").onclick=()=>{qi++;showQ()};$("#qNext").focus();
+  });
+}
+
+let ord=[],checked=false;
+function newOrd(){
+  const pool=shuf(EV.filter(e=>ok(e[0])));const pick=[],ys=new Set();
+  for(const e of pool){if(!ys.has(e[1])){ys.add(e[1]);pick.push(e)}if(pick.length===5)break}
+  ord=pick;checked=false;$("#oMeta").textContent="";drawOrd();
+}
+function drawOrd(){
+  const right=ord.slice().sort((a,b)=>a[1]-b[1]);
+  $("#ord").innerHTML=ord.map((e,i)=>`<li class="${e[0]} ${checked?(e===right[i]?"right":"wrong"):""}"><span>${e[3]}${checked?` <em>· ${e[2]}</em>`:""}</span><button class="mv" data-m="-1" data-i="${i}" aria-label="nach oben" ${i===0?"disabled":""}>↑</button><button class="mv" data-m="1" data-i="${i}" aria-label="nach unten" ${i===ord.length-1?"disabled":""}>↓</button></li>`).join("");
+}
+$("#ord").addEventListener("click",ev=>{const b=ev.target.closest(".mv");if(!b)return;const i=+b.dataset.i,j=i+ +b.dataset.m;[ord[i],ord[j]]=[ord[j],ord[i]];checked=false;$("#oMeta").textContent="";drawOrd()});
+$("#oCheck").addEventListener("click",()=>{checked=true;drawOrd();const right=ord.slice().sort((a,b)=>a[1]-b[1]);const n=ord.filter((e,i)=>e===right[i]).length;$("#oMeta").textContent=n===ord.length?"Alles richtig! ★":`${n} von ${ord.length} an der richtigen Stelle – verschiebe die roten und prüfe erneut.`});
+$("#oNew").addEventListener("click",newOrd);
+
+function stat(){const b=store.get("vk_best_"+F,0);$("#stat").textContent=`${known.size} Karten gelernt · Quiz-Bestwert ${b}/10`}
+function render(){drawTL();drawCH();buildDeck();newQuiz();newOrd();stat()}
+$("#filter").addEventListener("click",ev=>{const b=ev.target.closest(".chip");if(!b)return;F=b.dataset.f;store.set("vk_f",F);document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));render()});
+function tab(t){document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));document.querySelectorAll("main section").forEach(s=>s.hidden=s.id!==t);store.set("vk_tab",t)}
+document.querySelector("nav").addEventListener("click",ev=>{const b=ev.target.closest("button");if(b)tab(b.dataset.t)});
+F=store.get("vk_f","a");if(!["a","v","o"].includes(F))F="a";
+document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.f===F));
+render();
+const t0=store.get("vk_tab","zeit");tab(["zeit","kap","karten","quiz","ordnen"].includes(t0)?t0:"zeit");
+}
+</script>
+</body>
+</html>
