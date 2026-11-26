@@ -28,6 +28,7 @@ header{background:var(--head);color:#f4f2ea;padding:clamp(22px,4vw,44px) max(5vw
 header h1{font-size:clamp(32px,6vw,52px)}
 header p{margin:8px 0 18px;color:#cfd3c4;max-width:62ch}
 .star{color:var(--star)}
+.sorry{display:block;margin-top:8px;font:500 clamp(18px,2.6vw,22px)/1.3 "IBM Plex Sans",system-ui,sans-serif;color:var(--star)}
 nav{display:flex;gap:4px;overflow-x:auto;margin:0 -4px}
 nav button{flex:none;background:none;border:0;border-bottom:4px solid transparent;color:#cfd3c4;padding:12px 14px;min-height:48px;font-weight:500}
 nav button[aria-selected=true]{color:#fff;border-color:var(--star)}
@@ -105,7 +106,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:0 16px 30px}
 </head>
 <body>
 <header>
-<h1>Kalter Krieg <span class="star">★</span> Vietnam &amp; Ostblock</h1>
+<h1>Kalter Krieg <span class="star">★</span> Vietnam &amp; Ostblock <span class="sorry">als kleine Entschuldigung 🥺</span></h1>
 <p>Vom Indochinakrieg bis zum Fall Saigons, vom 17. Juni 1953 bis zum Mauerfall: lernen, wiederholen, abfragen.</p>
 <nav role="tablist">
 <button role="tab" data-t="zeit" aria-selected="true">Zeitstrahl</button>
@@ -169,7 +170,7 @@ const EV=[
 ["v",1968,"Jan. 1968","Tet-Offensive","Großangriff von Vietcong und nordvietnamesischer Armee auf über 100 Städte. Militärisch zurückgeschlagen, aber politisch ein Wendepunkt: Die US-Öffentlichkeit glaubt nicht mehr an einen Sieg."],
 ["v",1968,"März 1968","Massaker von My Lai","US-Soldaten töten Hunderte unbewaffnete Zivilisten. Das Verbrechen wird 1969 bekannt und verstärkt die Antikriegsbewegung."],
 ["o",1968,"Jan.–Aug. 1968","Prager Frühling","Alexander Dubček will einen „Sozialismus mit menschlichem Antlitz“: weniger Zensur, mehr Meinungsfreiheit."],
-["o",1968,"20./21. Aug. 1968","Einmarsch in die ČSSR","Truppen von fünf Warschauer-Pakt-Staaten beenden den Prager Frühling. Danach gilt die Breschnew-Doktrin: Die Souveränität sozialistischer Staaten ist „begrenzt“."],
+["o",1968,"20./21. Aug. 1968","Einmarsch in die ČSSR","Truppen der Sowjetunion, Polens, Ungarns und Bulgariens beenden den Prager Frühling; die DDR-Armee stand bereit, marschierte aber nicht ein. Danach gilt die Breschnew-Doktrin: Die Souveränität sozialistischer Staaten ist „begrenzt“."],
 ["v",1969,"1969","Nixon: Vietnamisierung","Die Kampfführung soll an die südvietnamesische Armee übergehen, US-Truppen werden schrittweise abgezogen. 1969 ist mit gut 540.000 Soldaten der Höchststand erreicht."],
 ["v",1970,"Mai 1970","Kambodscha und Kent State","US-Truppen marschieren in Kambodscha ein. Bei Protesten an der Kent State University erschießt die Nationalgarde vier Studierende."],
 ["v",1971,"Juni 1971","Pentagon Papers","Geheime Regierungsdokumente zeigen, dass mehrere Regierungen die Öffentlichkeit über den Krieg getäuscht hatten."],
